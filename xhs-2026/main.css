@@ -25,7 +25,8 @@ h2{font-size:22px;line-height:1.5;letter-spacing:-.4px}.mini{color:#746b69;font-
 #body{color:#3c3838}#address{font-size:15px;font-weight:500}#tags{color:#305989;font-size:15px;margin:12px 0 20px}
 .actions{gap:12px}.primary,.secondary{min-height:48px;font-size:16px;padding:0 15px}.primary{background:var(--red);color:white;flex:1}.secondary{color:#bf1830;background:#fff0ee;flex:1}
 .hint{margin:12px 0 0;text-align:center;font-size:12px}.photos h3{font-size:19px}
-#gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:18px 0}#gallery button{display:block;white-space:normal;text-align:left;position:relative}
+#gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:18px 0}#gallery button{display:block;white-space:normal;text-align:left;position:relative}
+#gallery button:first-child::before{content:"首图";position:absolute;top:0;left:0;background:#211b1be0;color:white;font-size:11px;border-radius:11px 0 9px 0;padding:3px 7px}
 #gallery img{display:block;width:100%;aspect-ratio:3/4;border-radius:12px;border:1px solid #0001}#gallery span{display:block;font-size:13px;margin-top:7px;text-align:center}
 #saveAll{width:100%;background:#f6f3f1;color:#322e2b}
 details{padding:17px 20px;margin-top:14px;font-size:14px;line-height:1.65}summary{cursor:pointer;font-weight:600}details p{margin:12px 0}
@@ -45,6 +46,6 @@ small,.date,#locationInfo{font-size:12px}.date{max-width:98px}.location{padding:
 .title{margin-top:12px;align-items:flex-start}.mini{padding:0 7px;font-size:12px}
 #body,#tags,#address{font-size:15px;line-height:1.7;margin-top:12px}
 #address,#tags{font-size:14px}.actions{gap:8px}.primary,.secondary{font-size:14px;padding:0 8px;min-height:45px}
-#gallery{gap:10px;margin:14px 0}#viewer{width:min(95%,54vh)}footer{font-size:12px}}
+#gallery{gap:7px;margin:14px 0}#gallery span{font-size:clamp(10px,3vw,13px)}#viewer{width:min(95%,54vh)}footer{font-size:12px}}
 @media(max-width:350px){.wrap{width:95%}.logo{display:none}.card{padding:12px}.location>svg{display:none}.date{font-size:11px}.plain{font-size:12px}.mini svg{display:none}}
 h2{text-wrap:balance}.title{align-items:center}

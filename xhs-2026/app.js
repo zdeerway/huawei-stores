@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id);
 const picker=$("store"), end=Date.parse("2027-01-01T00:00:00+08:00");
 const groups=["全部",...new Set(notes.map(n=>n.cat))];
-const photos=[["mate90","Mate 90 系列"],["x8","Mate X8"],["family","华为全场景"],["stores","30 家门店地址"]];
+const photos=[["mate90","Mate 90 系列"],["x8","Mate X8"],["family","华为全场景"]];
 let current,store=null,geoId=0,cat="全部",view=0,order=[],used=new Set(),toastTimer,shown=new Set();
 try{used=new Set(JSON.parse(localStorage.getItem("sh26-copied")||"[]"))}catch{}
 const pad=i=>String(i).padStart(2,"0");
@@ -26,7 +26,7 @@ function changeStore(s,msg){
   store=s;picker.value=s?s.id:"";
   $("storeName").textContent=s?s.name:"选择所属门店";
   $("locationInfo").textContent=s?(msg||"已选择")+" · "+s.addr:msg;
-  $("address").textContent=s?"📍 "+s.name+"\n"+s.addr:"📍 上海华为门店地址见最后一张图，出发前请先确认。";
+  $("address").textContent=s?"📍 "+s.name+"\n"+s.addr:"📍 欢迎到上海华为门店体验，出发前请先确认库存和活动详情。";
   $("copyHint").textContent=s?"已带入本店地址，发布前请核对门店和库存。":"当前为通用版，可在上方选择门店带入地址。";
 }
 function locate(){
@@ -54,20 +54,20 @@ picker.onchange=()=>{++geoId;changeStore(stores.find(s=>s.id===Number(picker.val
 $("locate").onclick=locate;
 changeStore(null,"可定位推荐或手动选店");
 function gallery(){
-  order=[current.hero,...[0,1,2].filter(i=>i!==current.hero),3];
+  order=[current.hero,...photos.map((_,i)=>i).filter(i=>i!==current.hero)];
   $("gallery").replaceChildren();
   order.forEach((id,j)=>{
     const [file,name]=photos[id],item=document.createElement("button");
-    item.innerHTML='<img src="assets/'+file+'.jpg" alt="'+name+'"><span>'+(j===0?"首图 · ":"")+name+'</span>';
+    item.innerHTML='<img src="assets/'+file+'.jpg" alt="'+name+'"><span>'+name+'</span>';
     item.onclick=()=>{picture(j);$("viewer").showModal()};
     $("gallery").append(item);
   });
 }
 function picture(j){
-  view=(j+4)%4;
+  view=(j+order.length)%order.length;
   const [file,name]=photos[order[view]];
   $("large").src="assets/"+file+".jpg";$("large").alt=name;
-  $("caption").textContent=(view+1)+" / 4　"+name;
+  $("caption").textContent=(view+1)+" / "+order.length+"　"+name;
   $("download").href=$("large").src;
   $("download").download=pad(view+1)+"-"+name+".jpg";
 }
@@ -75,13 +75,13 @@ $("prevPic").onclick=()=>picture(view-1);$("nextPic").onclick=()=>picture(view+1
 document.querySelectorAll(".close").forEach(b=>b.onclick=()=>b.closest("dialog").close());
 document.querySelectorAll("dialog").forEach(d=>d.addEventListener("click",e=>{if(e.target===d && !e.target.contains(document.elementFromPoint(e.clientX,e.clientY)?.parentElement)) {const rect=d.getBoundingClientRect();if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)d.close()}}));
 function packed(){
-  const a=document.createElement("a");a.href="assets/4-images.zip";a.download="上海华为门店-四张原图.zip";document.body.append(a);a.click();a.remove();
+  const a=document.createElement("a");a.href="assets/3-images.zip";a.download="上海华为门店-三张原图.zip";document.body.append(a);a.click();a.remove();
 }
 const sharePossible=!!(navigator.canShare&&navigator.share&&window.File&&location.protocol!=="file:");
 let ready=null;
 if(sharePossible){
   ready=Promise.all(photos.map(async ([f])=>{const r=await fetch("assets/"+f+".jpg");if(!r.ok)throw Error();return r.blob()})).catch(()=>null);
-  ready.then(data=>{if(data&&navigator.canShare({files:data.map((d,i)=>new File([d],i+".jpg",{type:"image/jpeg"}))}))$("saveAll").querySelector("span").textContent="分享或保存 4 张原图"});
+  ready.then(data=>{if(data&&navigator.canShare({files:data.map((d,i)=>new File([d],i+".jpg",{type:"image/jpeg"}))}))$("saveAll").querySelector("span").textContent="分享或保存 3 张原图"});
 }
 $("saveAll").onclick=async()=>{
   if(!ready)return packed();

@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#fcf8f5">
 <meta name="robots" content="noindex,nofollow">
 <title>上海华为门店 · 小红书素材库</title>
-<meta name="description" content="选好所属门店，复制小红书文案，保存三张产品图。">
-<link rel="stylesheet" href="main.css?v=3pics">
+<meta name="description" content="核对所属门店，复制随机推荐的小红书文案，保存三张产品图。">
+<link rel="stylesheet" href="main.css?v=random70">
 </head>
 <body>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
@@ -16,7 +16,6 @@
 <symbol id="target" viewBox="0 0 24 24"><path d="M12 1v3m0 16v3M1 12h3m16 0h3"/><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></symbol>
 <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></symbol>
 <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5m-15 6v3a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-3"/></symbol>
-<symbol id="refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14-5L3 9m0-6v6h6m-5 4a8 8 0 0 0 14 5l3-3m0 6v-6h-6"/></symbol>
 <symbol id="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
 </defs></svg>
 <div class="wrap">
@@ -29,10 +28,9 @@
 <div id="locationInfo" aria-live="polite">定位仅用于在本机推荐附近门店</div></div>
 <button class="locator" id="locate"><svg><use href="#target"/></svg>定位</button>
 </section>
-<nav aria-label="文案主题" id="filters"></nav>
 <main>
 <section class="note card">
-<div class="row"><button class="plain" id="catalog"><span id="seq"></span>　选文案<svg><use href="#chev"/></svg></button><span class="spacer"></span><small id="used"></small><button id="next" class="accent"><svg><use href="#refresh"/></svg>换一篇</button></div>
+<div class="row"><b id="seq"></b><small id="used" aria-live="polite"></small></div>
 <section id="article">
 <div class="row title"><h2 id="title"></h2><button id="copyTitle" class="mini"><svg><use href="#copy"/></svg>标题</button></div>
 <div id="body"></div>
@@ -57,9 +55,8 @@
 </main>
 <footer>定位只在本机计算，距离为直线估算。请核对门店后再发布。<br><a href="https://zdeerway.github.io/huawei-stores/" target="_blank" rel="noopener">查看门店电话与地址 ↗</a></footer>
 </div>
-<dialog id="listDialog"><div class="row bar"><h3>选一篇文案</h3><button class="mini close">关闭</button></div><div id="list"></div></dialog>
 <dialog id="viewer"><div class="row bar"><b id="caption"></b><button class="mini close">关闭</button></div><img id="large" alt=""><div class="row tools"><button id="prevPic">上一张</button><a id="download" class="primary" download>保存原图</a><button id="nextPic">下一张</button></div><div class="hint">手机可长按图片保存到相册</div></dialog>
 <dialog id="manual"><div class="row bar"><b>长按文字，选择全部并复制</b><button class="mini close">关闭</button></div><textarea aria-label="手动复制文案" readonly></textarea></dialog>
 <div id="toast" role="status"></div>
-<script src="stores.js"></script><script src="notes.js"></script><script src="app.js?v=3pics"></script>
+<script src="stores.js"></script><script src="notes.js?v=random70"></script><script src="app.js?v=random70"></script>
 </body></html>

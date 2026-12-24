@@ -1,9 +1,8 @@
 "use strict";
 const $=id=>document.getElementById(id);
 const picker=$("store"), end=Date.parse("2027-01-01T00:00:00+08:00");
-const groups=["全部",...new Set(notes.map(n=>n.cat))];
 const photos=[["mate90","Mate 90 系列"],["x8","Mate X8"],["family","华为全场景"]];
-let current,store=null,geoId=0,cat="全部",view=0,order=[],used=new Set(),toastTimer,shown=new Set();
+let store=null,geoId=0,view=0,order=[],used=new Set(),toastTimer;
 try{used=new Set(JSON.parse(localStorage.getItem("sh26-copied")||"[]"))}catch{}
 const pad=i=>String(i).padStart(2,"0");
 const announce=msg=>{clearTimeout(toastTimer);$("toast").textContent=msg;toastTimer=setTimeout(()=>$("toast").textContent="",2400)};
@@ -94,41 +93,31 @@ $("saveAll").onclick=async()=>{
   }catch(e){if(e.name==="AbortError")return}
   packed();
 };
-function choose(n){
-  current=n;shown.add(n.id);
-  $("title").textContent=n.title;$("body").textContent=n.body;$("tags").textContent=n.tags;
-  $("seq").textContent=pad(n.id)+" / 30";
-  $("used").textContent=used.has(n.id)?"本机已复制":n.cat;
-  gallery();
+// Track a random cycle locally. With storage disabled, each load still gets a random note.
+function drawNote(){
+  const key="sh26-random-cycle";
+  let seen=new Set();
+  try{seen=new Set(JSON.parse(localStorage.getItem(key)||"[]"))}catch{}
+  let pool=notes.filter(n=>!seen.has(n.id));
+  if(!pool.length){
+    const last=[...seen].pop();
+    seen.clear();
+    pool=notes.filter(n=>n.id!==last||notes.length===1);
+  }
+  const fresh=pool.filter(n=>!used.has(n.id));
+  if(fresh.length)pool=fresh;
+  const pick=pool[Math.floor(Math.random()*pool.length)];
+  seen.add(pick.id);
+  try{localStorage.setItem(key,JSON.stringify([...seen]))}catch{}
+  return pick;
 }
-function next(){
-  let pool=notes.filter(n=>cat==="全部"||n.cat===cat);
-  if(pool.length>1)pool=pool.filter(n=>n!==current);
-  let fresh=pool.filter(n=>!shown.has(n.id));
-  if(!fresh.length){shown.clear();if(current)shown.add(current.id);fresh=pool}
-  const un=fresh.filter(n=>!used.has(n.id));
-  if(un.length)fresh=un;
-  choose(fresh[Math.floor(Math.random()*fresh.length)]);
-}
-function markFilters(){
-  [...$("filters").children].forEach((b,i)=>b.setAttribute("aria-pressed",String(groups[i]===cat)));
-}
-groups.forEach(g=>{
-  const b=document.createElement("button");b.textContent=g==="全部"?"全部 30 篇":g;
-  b.onclick=()=>{cat=g;markFilters();next()};$("filters").append(b);
-});
-$("catalog").onclick=()=>{
-  $("list").replaceChildren();
-  notes.forEach(n=>{
-    const b=document.createElement("button");
-    if(n===current)b.className="active";
-    b.innerHTML="<small>"+pad(n.id)+"　"+n.cat+(used.has(n.id)?"　✓ 本机已复制":"")+"</small>"+n.title;
-    b.onclick=()=>{cat=n.cat;markFilters();choose(n);$("listDialog").close()};
-    $("list").append(b);
-  });
-  $("listDialog").showModal();$("listDialog").scrollTop=0;
-};
-$("next").onclick=next;
+const current=drawNote();
+$("title").textContent=current.title;
+$("body").textContent=current.body;
+$("tags").textContent=current.tags;
+$("seq").textContent="随机推荐 · "+current.cat;
+$("used").textContent=used.has(current.id)?"本机已复制":"共 "+notes.length+" 篇";
+gallery();
 function markUsed(id){
   used.add(id);try{localStorage.setItem("sh26-copied",JSON.stringify([...used]))}catch{}
   if(current.id===id)$("used").textContent="本机已复制";
@@ -149,4 +138,4 @@ async function copy(mode){
   announce(["已复制标题","已复制正文、地址和话题","已复制整篇文案"][mode]);
 }
 ["copyTitle","copyBody","copyAll"].forEach((id,i)=>$(id).onclick=()=>copy(i));
-markFilters();next();locate();
+locate();
